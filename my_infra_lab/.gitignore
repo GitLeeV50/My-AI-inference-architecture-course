@@ -1,0 +1,16 @@
+# 忽略本地模型权重缓存（避免将数 GB 的 safetensors / bin 文件误提交进 Git）
+models_cache/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Python 编译与缓存文件
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# Profiling 临时输出产物
+*.pt.trace.json
+profiler_logs/
