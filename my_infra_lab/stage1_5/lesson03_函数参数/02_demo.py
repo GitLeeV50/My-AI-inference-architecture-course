@@ -6,7 +6,7 @@
 """
 
 
-def mock_generate(input_ids, max_new_tokens=64, do_sample=False, **kwargs):
+def mock_generate(input_ids, max_new_tokens=64, do_sample=False, **kwargs):# 如果没有**kwargs，调用时传入的额外参数会报错   
     print("input_ids:", input_ids)
     print("max_new_tokens:", max_new_tokens, "| do_sample:", do_sample)
     print("额外参数 kwargs:", kwargs)

@@ -15,10 +15,10 @@ pred_example = 7168
 assert calc_kv(28) == pred_example, "示范校验失败"
 
 # TODO 1.1：预测 calc_kv(10, head_dim=64) 的返回值（把 None 改成你的预测数字）
-pred_1 = None
+pred_1 = 1280# 10 * 2 * 64 = 1280
 
 # TODO 1.2：使用关键字解包调用，预测 calc_kv(**{"layers": 4, "kv_heads": 4, "head_dim": 10}) 的返回值
-pred_2 = None
+pred_2 = 160# **拆包
 
 
 # =====================================================================
@@ -28,7 +28,7 @@ pred_2 = None
 #       2) 字典里多出了函数不认识的 "attention_mask"（unexpected keyword argument）
 # 请通过修改函数定义（加 **kwargs）和调用传参（去掉重复参数）修复这段代码！
 # =====================================================================
-def run_step(input_ids, max_new_tokens=64):   # TODO 2.1：在这里加上 **kwargs 接收多余字段
+def run_step(input_ids, max_new_tokens=64, **kwargs):   # TODO 2.1：在这里加上 **kwargs 接收多余字段
     return len(input_ids) + max_new_tokens
 
 
@@ -36,7 +36,7 @@ req = {"input_ids": [10, 20, 30], "attention_mask": [1, 1, 1], "max_new_tokens":
 
 # TODO 2.2：修改下面这行调用，消除参数重复冲突，使结果为 3 + 16 = 19
 # 错误原代码：res_2 = run_step(**req, max_new_tokens=32)
-res_2 = None
+res_2 = run_step(**req)# 参数不得重复，去掉 显式传递的 max_new_tokens=32
 
 
 # =====================================================================
@@ -51,7 +51,9 @@ res_2 = None
 infer_req = {"input_ids": [101, 102, 103, 104]}
 
 # TODO 3：定义 run_infer 并用 **infer_req 调用赋值给 result_3
-result_3 = None
+def run_infer(input_ids, max_new_tokens=64, do_sample=False, **kwargs):
+    return {"len": len(input_ids), "max_new": max_new_tokens, "sample": do_sample}
+result_3 = run_infer(**infer_req)
 
 
 # =====================================================================

@@ -1,0 +1,17 @@
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Model weights & local caches
+my_infra_lab/models_cache/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
